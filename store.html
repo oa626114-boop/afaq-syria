@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071522">
+<meta name="description" content="AFAQ DIGITAL STORE — متجر آفاق سوريا للمنتجات الرقمية والمعرفة والأدوات الاحترافية.">
+<title>AFAQ DIGITAL STORE | متجر آفاق سوريا الرقمي</title>
+<style>
+:root{--navy:#071522;--navy2:#0b2030;--navy3:#123047;--gold:#d9b15f;--gold2:#f0d18b;--cream:#f4f0e6;--muted:#c4b68f;--line:#66552f;--green:#65d9a5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#16394d 0,transparent 34%),var(--navy);color:var(--cream);font-family:Tahoma,Arial,sans-serif;line-height:1.7}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1180px,calc(100% - 34px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#071522ed;backdrop-filter:blur(14px);border-bottom:1px solid #806633}
+.nav{height:74px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:42px;height:42px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold2);font-size:24px;background:linear-gradient(145deg,#17394f,#071522)}.brand b{display:block;color:var(--gold2);font-size:17px;letter-spacing:.4px}.brand small{display:block;color:var(--muted);font-size:9px;letter-spacing:1.8px;direction:ltr;text-align:right}.nav-links{display:flex;gap:20px;color:#e1d5b7;font-size:12px}.nav-links a:hover{color:var(--gold2)}.nav-actions{display:flex;align-items:center;gap:9px}.btn{border:1px solid var(--gold);border-radius:9px;padding:10px 15px;background:transparent;color:var(--gold2);font-weight:bold;font-size:12px;cursor:pointer}.btn.gold{background:linear-gradient(135deg,var(--gold2),#c99a43);color:#071522}.btn:disabled{opacity:.55;cursor:not-allowed}
+.hero{padding:70px 0 54px;display:grid;grid-template-columns:1.12fr .88fr;gap:42px;align-items:center}.eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid #806633;background:#102b40;border-radius:30px;padding:6px 12px;color:var(--gold2);font-size:11px}.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}h1{font-size:clamp(32px,5vw,54px);line-height:1.25;margin:17px 0 14px;color:var(--gold2)}.hero p{font-size:15px;color:#d4c9ad;max-width:620px;margin:0 0 24px}.hero-actions{display:flex;gap:10px;flex-wrap:wrap}.hero-note{font-size:10px;color:#a99a76;margin-top:15px}
+.book-stage{min-height:390px;display:grid;place-items:center;position:relative;isolation:isolate}.halo{position:absolute;width:330px;height:330px;border-radius:50%;border:1px solid #d9b15f44;box-shadow:0 0 80px #d9b15f18,inset 0 0 65px #d9b15f10;z-index:-1}.book{width:235px;height:315px;position:relative;transform:perspective(900px) rotateY(-13deg) rotateX(3deg);border:2px solid #d9b15f;border-radius:7px 13px 13px 7px;background:radial-gradient(circle at 72% 24%,#234c60,transparent 35%),linear-gradient(145deg,#12364d,#071522 75%);box-shadow:18px 20px 35px #0009, inset 7px 0 12px #f0d18b18;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:24px 18px;text-align:center}.book:before{content:"";position:absolute;inset:8px;border:1px solid #d9b15f88;border-radius:4px;pointer-events:none}.book-top{color:#f0d18b;font-size:10px;letter-spacing:2px;direction:ltr}.book-icon{font-size:54px;color:var(--gold2);text-shadow:0 0 25px #d9b15f88}.book h2{font-size:24px;line-height:1.35;margin:0;color:#f8e7b7}.book p{font-size:10px;color:#e0d2ae;margin:7px 0}.book-bottom{font-size:9px;color:#d9b15f;letter-spacing:2px;direction:ltr}
+.section{padding:42px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.section-head h2{margin:0;color:var(--gold2);font-size:25px}.section-head p{margin:4px 0 0;color:var(--muted);font-size:12px}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid #66552f;border-radius:25px;padding:8px 13px;background:#0b2030;color:#e6d8b5;font-size:11px;cursor:pointer}.filter.active{background:var(--gold);color:#071522;border-color:var(--gold)}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.product{border:1px solid #66552f;border-radius:15px;overflow:hidden;background:linear-gradient(150deg,#102b40,#091b2a);transition:.2s}.product:hover{transform:translateY(-4px);border-color:var(--gold)}.product-art{height:190px;display:grid;place-items:center;background:radial-gradient(circle at center,#1c455b,#081a28 70%);position:relative}.product-art .mini-book{width:108px;height:145px;border:1px solid var(--gold);border-radius:4px 8px 8px 4px;background:linear-gradient(145deg,#17435a,#071522);box-shadow:10px 12px 24px #0008;display:grid;place-items:center;text-align:center;padding:12px;color:var(--gold2);font-size:14px;font-weight:bold;line-height:1.4}.product-art .mini-book span{font-size:26px}.tag{position:absolute;top:13px;right:13px;background:#d9b15f;color:#071522;border-radius:20px;padding:4px 9px;font-size:9px;font-weight:bold}.product-body{padding:17px}.product-body h3{margin:0 0 7px;color:var(--gold2);font-size:16px}.product-body p{margin:0;color:#c9bea3;font-size:12px;min-height:62px}.product-meta{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-top:15px;padding-top:12px;border-top:1px solid #66552f}.product-meta small{font-size:10px;color:var(--muted)}.product-meta b{font-size:12px;color:var(--gold2)}
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}.feature{border:1px solid #66552f;border-radius:12px;background:#0b2030;padding:17px}.feature span{font-size:24px}.feature h3{font-size:13px;color:var(--gold2);margin:7px 0 3px}.feature p{font-size:11px;color:#c9bea3;margin:0}
+.product-detail{display:grid;grid-template-columns:1fr 1fr;gap:25px;border:1px solid #806633;border-radius:16px;padding:24px;background:linear-gradient(120deg,#102b40,#091b2a)}.product-detail h3{font-size:21px;color:var(--gold2);margin:0 0 9px}.product-detail p,.product-detail li{font-size:12px;color:#d7ccb0}.product-detail ul{padding-right:20px}.detail-visual{min-height:220px;display:grid;place-items:center;background:#071522;border:1px solid #66552f;border-radius:12px}.detail-visual strong{font-size:32px;color:var(--gold2);text-align:center}
+.notice{margin:22px 0 0;border:1px solid #806633;border-right:4px solid var(--gold);border-radius:10px;padding:14px 16px;background:#102b40;color:#e8d9b5;font-size:11px;line-height:1.9}.notice b{color:var(--gold2)}
+footer{border-top:1px solid #66552f;margin-top:35px;padding:25px 0;color:#b9aa88;font-size:11px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}.foot b{color:var(--gold2)}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding:48px 0 30px}.book-stage{min-height:340px}.products{grid-template-columns:repeat(2,minmax(0,1fr))}.features{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}}
+@media(max-width:560px){.wrap{width:min(100% - 24px,1180px)}.nav{height:65px}.brand b{font-size:14px}.nav-actions .btn{padding:8px 10px;font-size:10px}.hero{padding-top:35px;gap:10px}.hero p{font-size:13px}.book-stage{min-height:315px}.book{transform:scale(.9) perspective(900px) rotateY(-13deg)}.section{padding:30px 0}.section-head{align-items:flex-start;flex-direction:column}.products{grid-template-columns:1fr}.product-art{height:175px}.features{grid-template-columns:1fr 1fr}.product-detail{grid-template-columns:1fr;padding:14px}.detail-visual{min-height:150px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="index.html"><span class="brand-mark">✦</span><span><b>AFAQ DIGITAL STORE</b><small>KNOWLEDGE · TOOLS · DIGITAL PRODUCTS</small></span></a>
+<nav class="nav-links"><a href="index.html">الرئيسية</a><a href="#products">المنتجات</a><a href="#about">عن المتجر</a></nav>
+<div class="nav-actions"><a class="btn" href="index.html">العودة إلى آفاق سوريا</a></div>
+</div></header>
+<main>
+<section class="wrap hero">
+<div><span class="eyebrow"><i></i> المتجر الرقمي الرسمي — AFAQ SYRIA</span>
+<h1>معرفة تصنع الفرق.<br>وأدوات تفتح الآفاق.</h1>
+<p>وجهتك للمنتجات الرقمية والمواد التعليمية والأدوات العملية المختارة بعناية، ضمن تجربة واضحة وآمنة تحمل هوية آفاق سوريا.</p>
+<div class="hero-actions"><a class="btn gold" href="#products">اكتشف المنتجات</a><a class="btn" href="#about">تعرف على المتجر</a></div>
+<div class="hero-note">منتجات رقمية · وصول إلكتروني · معلومات واضحة قبل الشراء</div></div>
+<div class="book-stage" aria-label="تصميم توضيحي لكتاب MASTER AI PROMPTING"><div class="halo"></div><div class="book"><div class="book-top">AFAQ DIGITAL EDITIONS</div><div><div class="book-icon">✧</div><h2>MASTER AI<br>PROMPTING</h2><p>الدليل العملي لإتقان كتابة الأوامر الذكية</p></div><div class="book-bottom">AFAQ SYRIA</div></div></div>
+</section>
+<section class="wrap section" id="products">
+<div class="section-head"><div><h2>المنتجات الرقمية</h2><p>نبدأ بمنتجنا الأول، وستضاف منتجات جديدة بعد تجهيزها ومراجعتها.</p></div><div class="filters"><button type="button" class="filter active" data-filter="all">الكل</button><button type="button" class="filter" data-filter="guides">كتب وأدلة</button><button type="button" class="filter" data-filter="tools">أدوات رقمية</button></div></div>
+<div class="products">
+<article class="product" data-category="guides"><div class="product-art"><span class="tag">المنتج الأول</span><div class="mini-book"><span>✧</span>MASTER AI<br>PROMPTING</div></div><div class="product-body"><h3>MASTER AI PROMPTING</h3><p>مكتبة تضم 50 أمراً عملياً للذكاء الاصطناعي، مع شرح عربي لكل موضوع، وأمثلة مرئية وخطة تطبيق لمدة 7 أيام.</p><div class="product-meta"><small>كتاب رقمي PDF</small><b>قريباً</b></div><button type="button" class="btn product-action" data-details="master" style="width:100%;margin-top:13px">عرض تفاصيل المنتج</button></div></article>
+<article class="product" data-category="tools"><div class="product-art"><span class="tag">قريباً</span><div class="mini-book"><span>▦</span>AI WORKFLOW<br>KIT</div></div><div class="product-body"><h3>AI WORKFLOW KIT</h3><p>قوالب وسير عمل عملية لتنظيم المهام وتحسين الإنتاجية باستخدام أدوات الذكاء الاصطناعي.</p><div class="product-meta"><small>حزمة رقمية</small><b>قريباً</b></div><button type="button" class="btn product-action" data-coming="workflow" style="width:100%;margin-top:13px">تفاصيل الإطلاق</button></div></article>
+<article class="product" data-category="guides"><div class="product-art"><span class="tag">قريباً</span><div class="mini-book"><span>◇</span>DIGITAL<br>BUSINESS</div></div><div class="product-body"><h3>دليل الأعمال الرقمية</h3><p>محتوى تعليمي منظم حول تأسيس المشاريع الرقمية وإدارة المنتجات والخدمات عبر الإنترنت.</p><div class="product-meta"><small>دليل إلكتروني</small><b>قريباً</b></div><button type="button" class="btn product-action" data-coming="business" style="width:100%;margin-top:13px">تفاصيل الإطلاق</button></div></article>
+</div>
+<div class="notice"><b>حالة البيع:</b> المتجر في مرحلة التجهيز. لا يوجد حالياً تحصيل أموال أو تنفيذ طلبات شراء. لن نطلب منك بيانات بطاقة أو تحويل مالي قبل تفعيل وسيلة دفع موثوقة وإعلان السعر وشروط التسليم بوضوح.</div>
+</section>
+<section class="wrap section" id="about"><div class="section-head"><div><h2>تجربة متجر موثوقة</h2><p>نعمل على تجهيز كل منتج قبل إتاحته للشراء.</p></div></div>
+<div class="features">
+<div class="feature"><span>✦</span><h3>محتوى منظم</h3><p>مواد رقمية واضحة ومقسمة لتسهيل الاستخدام والتعلم.</p></div>
+<div class="feature"><span>⌕</span><h3>وصف شفاف</h3><p>تفاصيل المنتج وصيغته ومحتوياته قبل إتاحة الطلب.</p></div>
+<div class="feature"><span>▣</span><h3>تسليم رقمي</h3><p>تجهيز آلية آمنة لتسليم الملفات بعد تأكيد الدفع.</p></div>
+<div class="feature"><span>♧</span><h3>دعم العملاء</h3><p>قناة دعم واضحة ستعلن مع بدء استقبال الطلبات.</p></div>
+</div></section>
+<section class="wrap section"><div class="product-detail"><div><h3>MASTER AI PROMPTING</h3><p>أول إصدار رقمي ضمن متجر آفاق. يجري استكمال المراجعة النهائية للملف وتجهيز الغلاف ووصف المنتج وبيانات الإصدار قبل فتح البيع.</p><ul><li>50 أمراً عملياً موزعاً على موضوعات واضحة.</li><li>شرح عربي وإرشادات تطبيق بجانب الأوامر الإنجليزية.</li><li>ملف PDF من 54 صفحة مع غلاف كامل.</li><li>خطة تنفيذ عملية لمدة 7 أيام.</li></ul><button type="button" class="btn gold" id="purchaseInfo">اعرف حالة الشراء</button> <button type="button" class="btn" id="previewContents">معاينة محتويات الكتاب</button></div><div class="detail-visual"><strong>MASTER AI<br><span style="color:#d9b15f">PROMPTING</span><br><small style="font-size:11px;letter-spacing:2px">AFAQ DIGITAL EDITIONS</small></strong></div></div></section>
+</main>
+<div id="storeDialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle" hidden style="position:fixed;inset:0;z-index:50;background:#000b;display:none;place-items:center;padding:18px">
+ <section style="width:min(480px,100%);background:#0b2030;border:1px solid #d9b15f;border-radius:16px;padding:22px;box-shadow:0 20px 60px #000b">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><h2 id="dialogTitle" style="margin:0;color:#f0d18b;font-size:20px">معلومات المتجر</h2><button type="button" id="closeDialog" class="btn" aria-label="إغلاق النافذة">إغلاق ✕</button></div>
+  <div id="dialogBody" style="color:#e8dcc0;font-size:13px;line-height:1.9;margin-top:14px"></div>
+ </section>
+</div>
+<footer><div class="wrap foot"><span><b>AFAQ DIGITAL STORE</b> — إحدى خدمات منصة آفاق سوريا</span><span>© 2026 AFAQ SYRIA. جميع الحقوق محفوظة.</span></div></footer>
+<script>
+(() => {
+ const dialog=document.getElementById('storeDialog');
+ const title=document.getElementById('dialogTitle');
+ const body=document.getElementById('dialogBody');
+ const openDialog=(heading,html)=>{title.textContent=heading;body.innerHTML=html;dialog.hidden=false;dialog.style.display='grid';document.getElementById('closeDialog').focus();};
+ const closeDialog=()=>{dialog.hidden=true;dialog.style.display='none';};
+ document.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+  document.querySelectorAll('[data-filter]').forEach(item=>item.classList.toggle('active',item===button));
+  const filter=button.dataset.filter;
+  document.querySelectorAll('.product').forEach(card=>card.hidden=filter!=='all'&&card.dataset.category!==filter);
+ }));
+ document.querySelectorAll('[data-details="master"]').forEach(button=>button.addEventListener('click',()=>{
+  document.getElementById('about').scrollIntoView({behavior:'smooth'});
+  document.querySelector('.product-detail').scrollIntoView({behavior:'smooth',block:'center'});
+ }));
+ document.querySelectorAll('[data-coming]').forEach(button=>button.addEventListener('click',()=>{
+  const name=button.dataset.coming==='workflow'?'AI WORKFLOW KIT':'دليل الأعمال الرقمية';
+  openDialog('منتج قادم', '<p><strong>'+name+'</strong> ما زال قيد الإعداد والمراجعة. سنعلن تفاصيل المحتوى والسعر وموعد الإتاحة قبل استقبال أي طلبات.</p>');
+ }));
+ document.getElementById('purchaseInfo').addEventListener('click',()=>openDialog('الشراء غير متاح حالياً','<p>نجهّز حالياً وسيلة دفع موثوقة وآلية تسليم تلقائي للملف. لا يوجد تحصيل أموال في هذه المرحلة، ولا تدخل بيانات بطاقتك أو تحول أي مبلغ لهذا المنتج الآن.</p><p>سيظهر زر الشراء الفعلي بعد اختبار الدفع والتسليم بنجاح والإعلان عن السعر وشروط الاستخدام.</p>'));
+ document.getElementById('previewContents').addEventListener('click',()=>openDialog('محتويات MASTER AI PROMPTING','<ul><li>50 أمراً عملياً منظماً حسب الاستخدام.</li><li>إرشادات عربية وأمثلة لتطبيق الأوامر.</li><li>أقسام لتطوير الكتابة والبحث والإبداع والعمل.</li><li>خطة تطبيق لمدة 7 أيام.</li></ul><p>المعاينة هنا وصفية؛ سنضيف صفحات معاينة فعلية من ملف PDF بعد اعتماد النسخة النهائية.</p>'));
+ document.getElementById('closeDialog').addEventListener('click',closeDialog);
+ dialog.addEventListener('click',event=>{if(event.target===dialog)closeDialog();});
+ document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!dialog.hidden)closeDialog();});
+})();
+</script>
+</body></html>

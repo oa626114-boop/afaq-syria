@@ -633,7 +633,7 @@ Authorization: Bearer YOUR_SERVER_TOKEN
    <div class="form-grid">
     <label class="field full">عنوان API Worker<input id="afaqApiBase" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"></label>
     <div class="field"><span>حالة الاتصال</span><strong id="afaqApiStatus" class="api-badge">لم يتم الفحص بعد</strong></div>
-    <div class="field"><span>الإجراءات</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" id="afaqApiSave">حفظ العنوان</button><button type="button" class="btn" id="afaqApiTest">اختبار الاتصال</button><button type="button" class="btn ghost" id="afaqApiSync">مزامنة البيانات</button><button type="button" class="btn ghost" id="afaqApiRestore">استرجاع بيانات الخادم</button></div></div>
+    <div class="field"><span>الإجراءات</span><div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn gold" id="afaqApiSave">حفظ العنوان</button><button type="button" class="btn" id="afaqApiTest">اختبار الاتصال</button><button type="button" class="btn gold" id="afaqApiSync" aria-label="مزامنة بيانات المنصة مع الخادم">مزامنة البيانات الآن</button><button type="button" class="btn ghost" id="afaqApiRestore">استرجاع بيانات الخادم</button></div></div>
    </div>
    <p id="afaqApiMessage" class="settings-note" aria-live="polite">المزامنة تتطلب إعداد قاعدة D1 وحماية مسارات الإدارة عبر Cloudflare Access. لا تضغط مزامنة على جهاز عام أو غير موثوق.</p>
   </div>
@@ -1581,7 +1581,7 @@ render();let initial=location.hash.slice(1);const portfolioRoute=/^portfolio-(\d
      say('اكتمل استرجاع البيانات · '+restored+' مجموعة. تم دمج السجلات مع بيانات الجهاز دون حذفها.',true);
    }catch(e){say('تعذر استرجاع البيانات: '+e.message,false)}
  }
- $('afaqApiSync').addEventListener('click',()=>{apiBase=normalize(input.value||localStorage.getItem(key));sync()});
+ const syncButton=$('afaqApiSync');syncButton.addEventListener('click',async()=>{apiBase=normalize(input.value||localStorage.getItem(key));if(syncButton.disabled)return;syncButton.disabled=true;const originalLabel=syncButton.textContent;syncButton.textContent='جارٍ تنفيذ المزامنة…';try{await sync()}finally{syncButton.disabled=false;syncButton.textContent=originalLabel}});
  $('afaqApiRestore')?.addEventListener('click',()=>{apiBase=normalize(input.value||localStorage.getItem(key));restore()});
  window.AFAQ_API={request,test,sync,restore,get base(){return apiBase}};
  const refreshBtn=document.getElementById('refreshInvoiceStatuses');if(refreshBtn)refreshBtn.addEventListener('click',()=>refreshInvoiceStatuses(false));

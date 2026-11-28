@@ -173,7 +173,10 @@ async function getAuth(req, env) {
   return row || null;
 }
 function amountToMinor(value) {
-  const n = Number(value);
+  const raw = String(value ?? "").trim();
+  // Financial amounts must have no more than two decimal places; never round silently.
+  if (!/^\\d+(?:\\.\\d{1,2})?$/.test(raw)) return null;
+  const n = Number(raw);
   if (!Number.isFinite(n) || n <= 0 || n > 100000000) return null;
   const minor = Math.round(n * 100);
   if (!Number.isSafeInteger(minor) || minor <= 0) return null;
@@ -437,6 +440,7 @@ async function handle(req, env) {
   if (req.method === "GET" && path === "/api/wallet/mining/history") {
     const auth = await getAuth(req, env);
     if (!auth) return reply(req, env, {ok:false,error:"Unauthorized"}, 401);
+    await env.DB.prepare("CREATE TABLE IF NOT EXISTS afaq_mining_rewards (reward_id TEXT PRIMARY KEY, session_id TEXT NOT NULL UNIQUE, member_id TEXT NOT NULL, amount_units INTEGER NOT NULL, seconds_mined INTEGER NOT NULL, created_at TEXT NOT NULL)").run();
     const rows = await env.DB.prepare("SELECT amount_units,seconds_mined,created_at FROM afaq_mining_rewards WHERE member_id=? ORDER BY created_at DESC LIMIT 50").bind(auth.member_id).all();
     return reply(req, env, {ok:true,rewards:rows.results||[]});
   }
@@ -638,7 +642,7 @@ async function handle(req, env) {
   if (req.method === "GET" && path === "/api/v1/public/portfolios") {
     const types = ["investment_projects", "geography_overrides", "sector_portfolios"];
     const rows = await env.DB.prepare(
-      "SELECT record_type,payload,updated_at FROM afaq_records WHERE record_type IN (?,?)"
+      "SELECT record_type,payload,updated_at FROM afaq_records WHERE record_type IN (?,?,?)"
     ).bind(...types).all();
     const records = {};
     for (const row of rows.results || []) {

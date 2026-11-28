@@ -175,7 +175,7 @@ async function getAuth(req, env) {
 function amountToMinor(value) {
   const raw = String(value ?? "").trim();
   // Financial amounts must have no more than two decimal places; never round silently.
-  if (!/^\\d+(?:\\.\\d{1,2})?$/.test(raw)) return null;
+  if (!/^\d+(?:\.\d{1,2})?$/.test(raw)) return null;
   const n = Number(raw);
   if (!Number.isFinite(n) || n <= 0 || n > 100000000) return null;
   const minor = Math.round(n * 100);

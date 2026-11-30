@@ -2,7 +2,7 @@
   'use strict';
   const $ = (id) => document.getElementById(id);
   const AFAQ_API_BASE = 'https://omax-api-105a.oa626114.workers.dev';
-  const state = { api: AFAQ_API_BASE, token: sessionStorage.getItem('afaq_wallet_token') || '', member: null, summary: null, mode: 'login' };
+  const state = { api: AFAQ_API_BASE, token: localStorage.getItem('afaq_server_token_v1') || '', member: null, summary: null, mode: 'login' };
   try { localStorage.setItem('afaq_wallet_api_base', AFAQ_API_BASE); } catch {}
   const fmt = (n, digits = 6) => Number(n || 0).toLocaleString('en-US', { maximumFractionDigits: digits });
   const message = (id, text, error = false) => { const el = $(id); if (el) { el.textContent = text; el.classList.toggle('error', !!error); } };
@@ -20,7 +20,7 @@
     }
     return data;
   }
-  function clearSession() { state.token = ''; state.member = null; sessionStorage.removeItem('afaq_wallet_token'); $('walletPanel').hidden = true; $('authPanel').hidden = false; $('walletNav').hidden = true; document.body.classList.add('auth-mode'); document.querySelectorAll('[data-action].is-selected').forEach(el => { el.classList.remove('is-selected'); el.removeAttribute('aria-current'); el.querySelector('.tap-indicator')?.remove(); }); }
+  function clearSession() { state.token = ''; state.member = null; localStorage.removeItem('afaq_server_token_v1'); $('walletPanel').hidden = true; $('authPanel').hidden = false; $('walletNav').hidden = true; document.body.classList.add('auth-mode'); document.querySelectorAll('[data-action].is-selected').forEach(el => { el.classList.remove('is-selected'); el.removeAttribute('aria-current'); el.querySelector('.tap-indicator')?.remove(); }); }
   function setMode(mode) {
     state.mode = mode;
     $('forgotPanel').hidden = true; $('authForm').hidden = false;
@@ -73,7 +73,7 @@
     const btn = $('authSubmit'); btn.disabled = true; btn.textContent = 'جارٍ التحقق…';
     try {
       const data = await api(registering ? '/api/member/register' : '/api/member/login', { method: 'POST', body: JSON.stringify(body) });
-      state.token = data.token; state.member = data.member; sessionStorage.setItem('afaq_wallet_token', data.token);
+      state.token = data.token; state.member = data.member; localStorage.setItem('afaq_server_token_v1', data.token);
       $('password').value = ''; await loadWallet(); toast('تم تسجيل الدخول بنجاح');
     } catch (err) { message('authMessage', err.message, true); }
     finally { btn.disabled = false; btn.textContent = registering ? 'إنشاء حساب آفاق' : 'دخول آمن'; }
